@@ -1,0 +1,18 @@
+{
+  "version": "2026.3.0.2",
+  "buildNumber": "263.7307.347",
+  "urls": {
+    "x86_64-linux": {
+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.2.tar.gz",
+      "hash": "sha256-oumn3lyFHETff9+wc65wnWwkuOLTdpvGkzgckpKt/vk="
+    },
+    "aarch64-linux": {
+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.2-aarch64.tar.gz",
+      "hash": "sha256-Yknn8kJ135XsAQkWQR6IRXVSI9FwDPQfgdgK/9mXMKs="
+    },
+    "aarch64-darwin": {
+      "url": "https://download.jetbrains.com/cpp/CLion-2026.3.0.2-aarch64.dmg",
+      "hash": "sha256-Wv/tuzebUSMSaY5C0EoBor1oQWoxncfapILE/SFhSnA="
+    }
+  }
+}
