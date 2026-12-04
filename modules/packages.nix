@@ -53,7 +53,6 @@ let
     gping
     cheat
     choose
-    silver-searcher
     delta
     zoxide
     tealdeer
@@ -62,8 +61,8 @@ let
   ];
 
   cloud = with pkgs; [
-    awscli
-    minio-client
+    awscli2
+    rclone
     colmena
     azure-cli
   ];

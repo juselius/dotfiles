@@ -341,7 +341,7 @@ let
 
       home-manager = {
         enable = true;
-        path = "https://github.com/nix-community/home-manager/archive/release-26.05.tar.gz";
+        path = "https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz";
       };
     };
 
@@ -354,7 +354,7 @@ let
       }
     '';
 
-    home.stateVersion = "26.05";
+    home.stateVersion = "26.11";
 
     home.sessionVariables = {
       EDITOR = "nvim";
