@@ -93,7 +93,7 @@ in
   };
 
   config = mkMerge [
-    (mkIf (cfg.wayland.enable && cfg.noctalia.enable) noctalia-shell)
+    (mkIf (cfg.enable && cfg.wayland.enable && cfg.noctalia.enable) noctalia-shell)
   ];
 
   imports = [
