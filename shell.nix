@@ -1,9 +1,13 @@
 with import <nixpkgs> { };
 let
-  unstable = import (import ./npins { }).unstable { };
+  pins = import ./npins;
+  hm = import pins.home-manager {};
+  unstable = import pins.unstable { };
 in
 mkShell {
-  nativeBuildInputs = [ ];
+  nativeBuildInputs = [ 
+    hm.home-manager
+  ];
 
   buildInputs = [
     unstable.npins

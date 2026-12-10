@@ -4,14 +4,10 @@ top="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)/.."
 
 cd $top
 
-git submodule init
-git submodule update
+hm=$(nix eval -f ./npins home-manager.outPath |sed 's/"//g')
+nixpkgs=$(nix eval -f ./npins nixpkgs.outPath |sed 's/"//g')
 
-# NB! Remember to also update home-manager version in modules/dotfiles.nix
-nix-channel --add https://github.com/nix-community/home-manager/archive/release-26.11.tar.gz home-manager
-nix-channel --update
-
-export NIX_PATH="home-manager=$HOME/.nix-defexpr/channels/home-manager${NIX_PATH:+:}$NIX_PATH"
+export NIX_PATH="home-manager=$hm nixpkgs=$nixpkgs"
 nix-shell '<home-manager>' -A install
 
 mkdir -p ~/.config/omf

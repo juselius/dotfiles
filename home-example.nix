@@ -41,6 +41,7 @@ in
     sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
+      NIX_PATH = "home-manager=${sources.home-manager} nixpkgs=${sources.nixpkgs} unstable=${unstable.path}";
     };
   };
 
