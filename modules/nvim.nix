@@ -1,4 +1,8 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  ...
+}:
 with lib;
 let
   fsharp-grammar =
@@ -52,7 +56,6 @@ let
       tree-sitter
       fish-lsp
       nixd
-      fsautocomplete
       lua-language-server
       statix
       nixfmt
