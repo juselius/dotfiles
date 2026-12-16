@@ -7,14 +7,14 @@
 with lib;
 let
   cfg = config.dotfiles.desktop;
-  toggle-layout = pkgs.writeShellScript "hyprland-toggle-layout" ''
-    ${pkgs.hyprland}/bin/hyprctl getoption general:layout | grep -q master
-    if [ $? = 0 ]; then
-      ${pkgs.hyprland}/bin/hyprctl keyword general:layout dwindle
-    else
-      ${pkgs.hyprland}/bin/hyprctl keyword general:layout master
-    fi
-  '';
+  hyprctl = getExe' pkgs.hyprland "hyprctl";
+  dpms = action: "${hyprctl} dispatch 'hl.dsp.dpms({ action = \"${action}\" })'";
+
+  toMonitor =
+    spec:
+    listToAttrs (
+      zipListsWith nameValuePair [ "output" "mode" "position" "scale" ] (map trim (splitString "," spec))
+    );
 
   # wallpaper = builtins.fetchurl "https://github.com/vinceliuice/Fluent-gtk-theme/blob/Wallpaper/wallpaper-4k/Fluent-mountain-night.png?raw=true";
   wallpaper = "${pkgs.nixos-artwork.wallpapers.binary-blue}/share/backgrounds/nixos/nix-wallpaper-binary-blue.png";
@@ -27,207 +27,192 @@ let
       wofi-pass
     ];
 
-    wayland.windowManager = {
-      hyprland.enable = true;
-      hyprland.configType = "hyprlang";
-      hyprland.settings = {
-        exec-once = [
-          "noctalia"
-          "${pkgs.hyprland}/bin/hyprctl setcursor Vanilla-DMZ ${builtins.toString cfg.cursorSize}"
-        ];
-        # TODO: Set your monitor here. See hyprctl monitors and https://wiki.hyprland.org/Configuring/Monitors/
-        monitor = cfg.hyprland.monitors;
+    wayland.windowManager.hyprland = {
+      enable = true;
+      configType = "lua";
+      settings = {
+        monitor = map toMonitor cfg.hyprland.monitors;
 
-        "$terminal" = "${pkgs.ghostty}/bin/ghostty";
-        "$fileManager" = "${pkgs.nautilus}/bin/nautilus";
-        "$lock" = "noctalia msg session lock";
-        "$menu" = "noctalia msg panel-toggle launcher";
-        "$wofipass" = "${pkgs.wofi-pass}/bin/wofi-pass";
-        "$logout" = "noctalia msg session logout";
-
-        general = {
-          gaps_in = 0;
-          gaps_out = 0;
-
-          border_size = 2;
-
-          # https://wiki.hyprland.org/Configuring/Variables/#variable-types for info about colors
-          "col.active_border" = "rgba(33ccffee) rgba(00ff99ee) 45deg";
-          "col.inactive_border" = "rgba(595959aa)";
-
-          # Set to true enable resizing windows by clicking and dragging on borders and gaps
-          resize_on_border = true;
-
-          # Please see https://wiki.hyprland.org/Configuring/Tearing/ before you turn this on
-          allow_tearing = false;
-
-          layout = "master";
-        };
-
-        decoration = {
-          rounding = 3;
-
-          # Change transparency of focused and unfocused windows
-          active_opacity = 1.0;
-          inactive_opacity = 0.97;
-
-          shadow = {
-            enabled = true;
-            range = 4;
-            render_power = 3;
-            color = "rgba(1a1a1aee)";
+        config = {
+          general = {
+            gaps_in = 0;
+            gaps_out = 0;
+            border_size = 2;
+            "col.active_border" = {
+              colors = [
+                "rgba(33ccffee)"
+                "rgba(00ff99ee)"
+              ];
+              angle = 45;
+            };
+            "col.inactive_border" = "rgba(595959aa)";
+            resize_on_border = true;
+            allow_tearing = false;
+            layout = "master";
           };
 
-          # https://wiki.hyprland.org/Configuring/Variables/#blur
-          blur = {
-            enabled = true;
-            size = 3;
-            passes = 1;
-            vibrancy = 0.4696;
+          decoration = {
+            rounding = 3;
+            active_opacity = 1.0;
+            inactive_opacity = 0.97;
+            shadow = {
+              enabled = true;
+              range = 4;
+              render_power = 3;
+              color = "rgba(1a1a1aee)";
+            };
+            blur = {
+              enabled = true;
+              size = 3;
+              passes = 1;
+              vibrancy = 0.4696;
+            };
           };
-        };
 
-        animations = {
-          enabled = true;
+          animations.enabled = true;
+          dwindle.preserve_split = true;
 
-          # Default animations, see https://wiki.hyprland.org/Configuring/Animations/ for more
-          bezier = "myBezier, 0.05, 0.9, 0.1, 1.05";
+          master = {
+            new_status = "inherit";
+            mfact = 0.52;
+          };
 
-          animation = [
-            "windows, 1, 7, myBezier"
-            "windowsOut, 1, 7, default, popin 80%"
-            "border, 1, 10, default"
-            "borderangle, 1, 8, default"
-            "fade, 1, 7, default"
-            "workspaces, 1, 6, default"
-          ];
-        };
-
-        dwindle = {
-          # Master switch for pseudotiling. Enabling is bound to mainMod + P in the keybinds section below
-          # pseudotile = true;
-          preserve_split = true; # You probably want this
-        };
-
-        master = {
-          new_status = "inherit";
-          mfact = 0.52;
-        };
-
-        input = with config.dotfiles.keyboard; {
-          kb_layout = layout;
-          kb_model = model;
-          kb_options = builtins.foldl' (a: x: a + x + ",") "" options;
-
-          follow_mouse = 1;
-
-          sensitivity = 0; # -1.0 - 1.0, 0 means no modification.
-
-          touchpad = {
-            natural_scroll = false;
+          input = with config.dotfiles.keyboard; {
+            kb_layout = layout;
+            kb_model = model;
+            kb_options = concatStringsSep "," options;
+            follow_mouse = 1;
+            sensitivity = 0;
+            touchpad.natural_scroll = false;
           };
         };
 
-        # gestures = {
-        # workspace_swipe = false;
-        # };
-
-        "$mainMod" = "SUPER";
-
-        bind = [
-          "$mainMod, return, exec, $terminal"
-          "$mainMod SHIFT, Q, killactive,"
-          "$mainMod SHIFT, E, exec, $logout"
-          "$mainMod SHIFT, N, exec, $fileManager"
-          "$mainMod, V, togglefloating,"
-          "$mainMod, F, fullscreen,"
-          "$mainMod, D, exec, $menu"
-          "$mainMod SHIFT, D, exec, $wofipass -c -s"
-          "$mainMod, W, togglegroup, "
-          "$mainMod SHIFT, L, exec, $lock"
-          "$mainMod, Print, exec, ${pkgs.grimblast}/bin/grimblast copy area"
-          "$mainMod SHIFT, Print, exec, ${pkgs.grimblast}/bin/grimblast savecopy area"
-
-          "$mainMod, W, togglegroup, "
-
-          # "focus with mainMod + vim keys"
-          "$mainMod,  left, movefocus, l"
-          "$mainMod,  down, movefocus, d"
-          "$mainMod,    up, movefocus, u"
-          "$mainMod, right, movefocus, r"
-
-          # Move in and out of groups
-          "$mainMod SHIFT,  left, movewindoworgroup, l"
-          "$mainMod SHIFT,  down, movewindoworgroup, d"
-          "$mainMod SHIFT,    up, movewindoworgroup, u"
-          "$mainMod SHIFT, right, movewindoworgroup, r"
-
-          # Window cycling
-          "$mainMod, Tab, cyclenext,"
-          "$mainMod, Tab, changegroupactive, f"
-
-          # Master
-          # "$mainMod, SPACE, layoutmsg, swapwithmaster"
-          "$mainMod, SPACE, exec, ${toggle-layout}"
-          "$mainMod SHIFT, SPACE, layoutmsg, orientationnext"
-
-          # "h workspaces with mainMod + [0-9]"
-          "$mainMod, 1, focusworkspaceoncurrentmonitor, 1"
-          "$mainMod, 2, focusworkspaceoncurrentmonitor, 2"
-          "$mainMod, 3, focusworkspaceoncurrentmonitor, 3"
-          "$mainMod, 4, focusworkspaceoncurrentmonitor, 4"
-          "$mainMod, 5, focusworkspaceoncurrentmonitor, 5"
-          "$mainMod, 6, focusworkspaceoncurrentmonitor, 6"
-          "$mainMod, 7, focusworkspaceoncurrentmonitor, 7"
-          "$mainMod, 8, focusworkspaceoncurrentmonitor, 8"
-          "$mainMod, 9, focusworkspaceoncurrentmonitor, 9"
-          "$mainMod, 0, focusworkspaceoncurrentmonitor, 10"
-
-          # active window to a workspace with mainMod + SHIFT + [0-9]
-          "$mainMod SHIFT, 1, movetoworkspace, 1"
-          "$mainMod SHIFT, 2, movetoworkspace, 2"
-          "$mainMod SHIFT, 3, movetoworkspace, 3"
-          "$mainMod SHIFT, 4, movetoworkspace, 4"
-          "$mainMod SHIFT, 5, movetoworkspace, 5"
-          "$mainMod SHIFT, 6, movetoworkspace, 6"
-          "$mainMod SHIFT, 7, movetoworkspace, 7"
-          "$mainMod SHIFT, 8, movetoworkspace, 8"
-          "$mainMod SHIFT, 9, movetoworkspace, 9"
-          "$mainMod SHIFT, 0, movetoworkspace, 10"
-
-          # le special workspace (scratchpad)
-          "$mainMod, S, togglespecialworkspace, magic"
-          "$mainMod SHIFT, S, movetoworkspace, special:magic"
-
-          # l through existing workspaces with mainMod + scroll
-          "$mainMod, mouse_down, workspace, e+1"
-          "$mainMod, mouse_up, workspace, e-1"
+        curve._args = [
+          "myBezier"
+          {
+            type = "bezier";
+            points = [
+              [
+                0.05
+                0.9
+              ]
+              [
+                0.1
+                1.05
+              ]
+            ];
+          }
         ];
 
-        bindm = [
-          "$mainMod, mouse:272, movewindow"
-          "$mainMod, mouse:273, resizewindow"
-        ];
+        animation =
+          mapAttrsToList
+            (
+              leaf: opts:
+              {
+                inherit leaf;
+                enabled = true;
+                bezier = "default";
+              }
+              // opts
+            )
+            {
+              windows = {
+                speed = 7;
+                bezier = "myBezier";
+              };
+              windowsOut = {
+                speed = 7;
+                style = "popin 80%";
+              };
+              border.speed = 10;
+              borderangle.speed = 8;
+              fade.speed = 7;
+              workspaces.speed = 6;
+            };
 
-        binde = [
-          ", XF86MonBrightnessUp,   exec, brightnessctl set +10%"
-          ", XF86MonBrightnessDown, exec, brightnessctl set 10%-"
-
-          ", XF86AudioMute,         exec, pactl set-sink-mute @DEFAULT_SINK@ toggle"
-          ", XF86AudioRaiseVolume,  exec, pactl set-sink-volume @DEFAULT_SINK@ +10%"
-          ", XF86AudioLowerVolume,  exec, pactl set-sink-volume @DEFAULT_SINK@ -10%"
-        ];
-
-        bindl = [
-          ", switch:Lid Switch, exec, $lock"
-        ];
-
-        windowrule = [
-          "match:class ^(.*)$, suppress_event maximize" # You'll probably like this.
-          "match:class ^(google-chrome|firefox|ferdium)$, opacity 1.0 override 1.0 override 1.0 override"
-          "match:class ^(gcr-prompter)$, stay_focused 1"
+        window_rule = [
+          {
+            match.class = "^(.*)$";
+            suppress_event = "maximize";
+          }
+          {
+            match.class = "^(google-chrome|firefox|ferdium)$";
+            opacity = "1.0 override 1.0 override 1.0 override";
+          }
+          {
+            match.class = "^(gcr-prompter)$";
+            stay_focused = true;
+          }
         ];
       };
+
+      extraConfig = ''
+        local mod = "SUPER"
+        local lock = "noctalia msg session lock"
+        local grimblast = "${getExe pkgs.grimblast}"
+
+        hl.on("hyprland.start", function()
+          hl.exec_cmd("noctalia")
+          hl.exec_cmd("${hyprctl} setcursor Vanilla-DMZ ${toString cfg.cursorSize}")
+        end)
+
+        local function bind(keys, dsp, opts)
+          hl.bind(mod .. " + " .. keys, dsp, opts)
+        end
+
+        bind("return", hl.dsp.exec_cmd("${getExe pkgs.ghostty}"))
+        bind("SHIFT + Q", hl.dsp.window.close())
+        bind("SHIFT + E", hl.dsp.exec_cmd("noctalia msg session logout"))
+        bind("SHIFT + N", hl.dsp.exec_cmd("${getExe pkgs.nautilus}"))
+        bind("V", hl.dsp.window.float({ action = "toggle" }))
+        bind("F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+        bind("D", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+        bind("SHIFT + D", hl.dsp.exec_cmd("${getExe pkgs.wofi-pass} -c -s"))
+        bind("W", hl.dsp.group.toggle())
+        bind("SHIFT + L", hl.dsp.exec_cmd(lock))
+        bind("Print", hl.dsp.exec_cmd(grimblast .. " copy area"))
+        bind("SHIFT + Print", hl.dsp.exec_cmd(grimblast .. " savecopy area"))
+
+        for _, dir in ipairs({ "left", "down", "up", "right" }) do
+          bind(dir, hl.dsp.focus({ direction = dir }))
+          bind("SHIFT + " .. dir, hl.dsp.window.move({ direction = dir, group_aware = true }))
+        end
+
+        bind("Tab", hl.dsp.window.cycle_next())
+        bind("Tab", hl.dsp.group.next())
+
+        bind("SPACE", function()
+          local layout = hl.get_config("general.layout")
+          hl.config({ general = { layout = layout == "master" and "dwindle" or "master" } })
+        end)
+        bind("SHIFT + SPACE", hl.dsp.layout("orientationnext"))
+
+        for i = 1, 10 do
+          local key = i % 10
+          bind(key, hl.dsp.focus({ workspace = i, on_current_monitor = true }))
+          bind("SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+        end
+
+        bind("S", hl.dsp.workspace.toggle_special("magic"))
+        bind("SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
+
+        bind("mouse_down", hl.dsp.focus({ workspace = "e+1" }))
+        bind("mouse_up", hl.dsp.focus({ workspace = "e-1" }))
+        bind("mouse:272", hl.dsp.window.drag(), { mouse = true })
+        bind("mouse:273", hl.dsp.window.resize(), { mouse = true })
+
+        for key, cmd in pairs({
+          XF86MonBrightnessUp = "brightnessctl set +10%",
+          XF86MonBrightnessDown = "brightnessctl set 10%-",
+          XF86AudioMute = "pactl set-sink-mute @DEFAULT_SINK@ toggle",
+          XF86AudioRaiseVolume = "pactl set-sink-volume @DEFAULT_SINK@ +10%",
+          XF86AudioLowerVolume = "pactl set-sink-volume @DEFAULT_SINK@ -10%",
+        }) do
+          hl.bind(key, hl.dsp.exec_cmd(cmd), { repeating = true })
+        end
+
+        hl.bind("switch:Lid Switch", hl.dsp.exec_cmd(lock), { locked = true })
+      '';
     };
 
     programs = {
@@ -295,7 +280,7 @@ let
             # lock_cmd = "pidof hyprlock || ${pkgs.hyprlock}/bin/hyprlock";
             lock_cmd = "~/.nix-profile/bin/noctalia msg session lock";
             before_sleep_cmd = "loginctl lock-session";
-            after_sleep_cmd = "hyprctl dispatch dpms on";
+            after_sleep_cmd = dpms "on";
           };
 
           listener = [
@@ -306,8 +291,8 @@ let
 
             {
               timeout = 1200;
-              on-timeout = "hyprctl dispatch dpms off";
-              on-resume = "hyprctl dispatch dpms on";
+              on-timeout = dpms "off";
+              on-resume = dpms "on";
             }
           ];
         };
