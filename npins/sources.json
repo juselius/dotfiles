@@ -23,9 +23,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "2020811f261f0a8257e5da64fcff740fb11e6b2e",
-      "url": "https://github.com/nix-community/home-manager/archive/2020811f261f0a8257e5da64fcff740fb11e6b2e.tar.gz",
-      "hash": "sha256-xM7h7yqLkcKaEeRxS8BCQp1h+CJFV/e7UpSgYVuA8jc="
+      "revision": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
+      "url": "https://github.com/nix-community/home-manager/archive/9119e111003c5f7bacaf5c51e554f93d8c32f1f1.tar.gz",
+      "hash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8="
     },
     "nix-index-database": {
       "type": "Git",
@@ -36,16 +36,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "8b44a868d76dad6f757029e918541b3803a3539d",
-      "url": "https://github.com/nix-community/nix-index-database/archive/8b44a868d76dad6f757029e918541b3803a3539d.tar.gz",
-      "hash": "sha256-HD+gzu9E9NDrh3T5CaZiCwP5JRKhu3PpNLgGcw9EtDk="
+      "revision": "4894db370ace3c3b695b176365a012301beff053",
+      "url": "https://github.com/nix-community/nix-index-database/archive/4894db370ace3c3b695b176365a012301beff053.tar.gz",
+      "hash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-26.11",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.1344.c8885d2a398f/nixexprs.tar.xz",
-      "hash": "sha256-hCvvJHIIXqLkWF3s8ea3wXsDV8QvGEtaSucBEtKTRHg="
+      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixexprs.tar.xz",
+      "hash": "sha256-OOOkS9mSubA41I+7frMerCJFGCvuxqoJ3x1J+IakMqg="
     },
     "noctalia-shell": {
       "type": "GitRelease",
@@ -58,10 +58,10 @@
       "version_upper_bound": null,
       "release_prefix": null,
       "submodules": false,
-      "version": "v5.7.0",
-      "revision": "4bb195f07eaf2c8a5177b8381fb4f24578745a1c",
-      "url": "https://api.github.com/repos/noctalia-dev/noctalia-shell/tarball/refs/tags/v5.7.0",
-      "hash": "sha256-cYii5OGvs1KscSM72T1zr0BuTxSM6OyaRiGtIzCTwxs="
+      "version": "v5.8.0",
+      "revision": "4b6485d0a31e1f42219b09c648424a6c1b4738c4",
+      "url": "https://api.github.com/repos/noctalia-dev/noctalia-shell/tarball/refs/tags/v5.8.0",
+      "hash": "sha256-1Osaq+yF35yA671/SF37JNG2DXWeAKyj2Gpc/7yesyc="
     },
     "obx-pkgs": {
       "type": "Git",
@@ -73,16 +73,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "018650481878010d04b9ff73c3fd37e20c5396a0",
-      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/018650481878010d04b9ff73c3fd37e20c5396a0.tar.gz",
-      "hash": "sha256-4ckjf3fEp+fE4vjStyBUjMlLu9qqZHAURWeEn3xXGxo="
+      "revision": "1d9616de8d4f21299fe7207dc22317b8a3237995",
+      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/1d9616de8d4f21299fe7207dc22317b8a3237995.tar.gz",
+      "hash": "sha256-MJOeI0WDZ5eIu5QnUOGDmDSlqvLVSwJbGq3LeLqzcUc="
     },
     "unstable": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1136551.81aaf405385a/nixexprs.tar.xz",
-      "hash": "sha256-+2kT6bjR0z5bCswO6UMaAQu2JEJRCdq3rh2vPLXcG0g="
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.xz",
+      "hash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4="
     }
   },
   "version": 8
