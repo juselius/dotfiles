@@ -73,9 +73,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "760a01289a53db82d3bbb405e734290e2d995914",
-      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/760a01289a53db82d3bbb405e734290e2d995914.tar.gz",
-      "hash": "sha256-tTyh1ZCvFaBru9FYxYYURyZ7pT46IGJEhbk881EVEq0="
+      "revision": "01df55a6c9b7d21c207c0d7270f47099bbfab252",
+      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/01df55a6c9b7d21c207c0d7270f47099bbfab252.tar.gz",
+      "hash": "sha256-WXuBaydDgq03HJtyjxcFQEkINvBw0A9OiYTuDUOZgrs="
     },
     "unstable": {
       "type": "Channel",
