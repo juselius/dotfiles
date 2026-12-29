@@ -1,10 +1,10 @@
 {
-  "version": "2026.3.2",
-  "buildNumber": "263.9005.99",
+  "version": "2026.3.2.1",
+  "buildNumber": "263.9005.134",
   "urls": {
     "x86_64-linux": {
-      "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.tar.gz",
-      "hash": "sha256-2QEY9WFFTG06WBlAtjwKHfOLzMO0+JGDF/MIc/2i42E="
+      "url": "https://download.jetbrains.com/rider/JetBrains.Rider-2026.3.2.1.tar.gz",
+      "hash": "sha256-QNpj2YIcz45O/MEpkoxxvEc7jm+Om+nb7fjttdi6DzE="
     }
   }
 }

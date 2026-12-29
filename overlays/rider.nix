@@ -43,8 +43,8 @@ let
       jdk-no-jcef = super.jetbrains.jdk-no-jcef;
     };
 
-  rider-not-latest = super.jetbrains.rider.overrideAttrs (attrs: rec {
-    version = "2026.2.5.1";
+  rider-latest = super.unstable.jetbrains.rider.overrideAttrs (attrs: rec {
+    version = "2026.3.2";
     name = "rider-${version}";
 
     src = super.fetchurl {
@@ -52,10 +52,10 @@ let
       sha256 = "sha256-VJ5iE9NoJUp+HYc017wg6ufuBSqJj1OiV+DGDuuJvK8=";
     };
 
-    buildInputs = attrs.buildInputs ++ [
-      super.kubelogin
-      super.libGL
-    ];
+    # buildInputs = attrs.buildInputs ++ [
+    #   super.kubelogin
+    #   super.libGL
+    # ];
   });
 in
 {
