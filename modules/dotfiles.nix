@@ -6,13 +6,8 @@
 }:
 with lib;
 let
-  sources = import ../npins;
-  unstable = import sources.unstable {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    config.allowUnfree = true;
-  };
-
   cfg = config.dotfiles;
+  sources = import ../npins;
 
   k8s-aliases =
     if cfg.packages.kubernetes then
@@ -231,7 +226,7 @@ let
 
       zellij = {
         enable = true;
-        package = unstable.zellij;
+        package = pkgs.unstable.zellij;
         settings = {
           simplified_ui = lib.mkDefault false;
           default_shell = "fish";

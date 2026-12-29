@@ -2,14 +2,13 @@
   pkgs,
   config,
   lib,
-  sources,
   ...
 }:
 with lib;
 let
   cfg = config.dotfiles.desktop;
   sources = import ../npins;
-  noctalia = pkgs.callPackage "${sources.noctalia-shell}/nix/package.nix" { };
+  noctalia-package = pkgs.callPackage "${sources.noctalia-shell}/nix/package.nix" { };
   noctalia-shell = {
     home.packages = with pkgs; [
       grim
@@ -27,7 +26,7 @@ let
     programs.noctalia.systemd.enable = false;
     programs.noctalia = {
       enable = true;
-      package = noctalia;
+      package = noctalia-package;
       # settings = {
       #   # configure noctalia here
       #   bar = {

@@ -23,9 +23,9 @@
       },
       "branch": "release-26.11",
       "submodules": false,
-      "revision": "9119e111003c5f7bacaf5c51e554f93d8c32f1f1",
-      "url": "https://github.com/nix-community/home-manager/archive/9119e111003c5f7bacaf5c51e554f93d8c32f1f1.tar.gz",
-      "hash": "sha256-vJwVuPSAgaguvZVio39P/dAYZvXuGq5iHJxAwUh1TF8="
+      "revision": "c122f642a321c80f75ddc9d0748c347c5c77b03c",
+      "url": "https://github.com/nix-community/home-manager/archive/c122f642a321c80f75ddc9d0748c347c5c77b03c.tar.gz",
+      "hash": "sha256-j0uGuRRORJIchOcBw1/06AR+0T2idoqSL1+RKg534Ok="
     },
     "nix-index-database": {
       "type": "Git",
@@ -36,16 +36,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "4894db370ace3c3b695b176365a012301beff053",
-      "url": "https://github.com/nix-community/nix-index-database/archive/4894db370ace3c3b695b176365a012301beff053.tar.gz",
-      "hash": "sha256-Bv8nKtl0ILD7Eat593E3jH4DOqHkiimDMb+G9YbQN5A="
+      "revision": "ba314c10f17fbbf1c07e3138c057b65af9d373cb",
+      "url": "https://github.com/nix-community/nix-index-database/archive/ba314c10f17fbbf1c07e3138c057b65af9d373cb.tar.gz",
+      "hash": "sha256-m4/Px/hEb88eB3JI6fzZzzCkZIYVeFSjzyUIBO4HjLU="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-26.11",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3145.278fc0985ac9/nixexprs.tar.xz",
-      "hash": "sha256-OOOkS9mSubA41I+7frMerCJFGCvuxqoJ3x1J+IakMqg="
+      "url": "https://releases.nixos.org/nixos/26.11/nixos-26.11.3810.c0e0185d28c3/nixexprs.tar.xz",
+      "hash": "sha256-Do8MwjGn8/5XFT3a3Co7Oea+8pkQfCA1z5Cq3mIiYec="
     },
     "noctalia-shell": {
       "type": "GitRelease",
@@ -73,16 +73,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "1d9616de8d4f21299fe7207dc22317b8a3237995",
-      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/1d9616de8d4f21299fe7207dc22317b8a3237995.tar.gz",
-      "hash": "sha256-MJOeI0WDZ5eIu5QnUOGDmDSlqvLVSwJbGq3LeLqzcUc="
+      "revision": "760a01289a53db82d3bbb405e734290e2d995914",
+      "url": "https://git.oceanbox.io/oceanbox/obx-pkgs/archive/760a01289a53db82d3bbb405e734290e2d995914.tar.gz",
+      "hash": "sha256-tTyh1ZCvFaBru9FYxYYURyZ7pT46IGJEhbk881EVEq0="
     },
     "unstable": {
       "type": "Channel",
       "name": "nixpkgs-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1144026.1e69be93f906/nixexprs.tar.xz",
-      "hash": "sha256-TqYGLvvevR9E1EF4SG3Juq2yTNZ3bhzbSDR5BchNoX4="
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1152040.dc6ea0273c33/nixexprs.tar.xz",
+      "hash": "sha256-9Dq2kXFTMP0NRAIMPKDtOyJBb7jVfp2XY1SnJJqWc7g="
     }
   },
   "version": 8

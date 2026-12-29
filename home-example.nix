@@ -4,12 +4,6 @@
   ...
 }:
 let
-  sources = import ./npins;
-  unstable = import sources.nixpkgs {
-    system = pkgs.stdenv.hostPlatform.system;
-    config.allowUnfree = true;
-  };
-
   username = "";
   fullname = "";
   email = "";
@@ -21,7 +15,7 @@ let
       [
         zoom-us
         ferdium
-        unstable.jetbrains.rider
+        # unstable.rider
       ]
     else
       [ ];
@@ -41,7 +35,7 @@ in
     sessionVariables = {
       EDITOR = "nvim";
       VISUAL = "nvim";
-      NIX_PATH = "home-manager=${sources.home-manager} nixpkgs=${sources.nixpkgs} unstable=${unstable.path}";
+      NIX_PATH = "home-manager=${pkgs.npins.home-manager} nixpkgs=${pkgs.npins.nixpkgs} unstable=${pkgs.unstable.path}";
     };
   };
 

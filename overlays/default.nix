@@ -1,5 +1,6 @@
 let
   overlays = [
+    ./npins.nix
     ./ferdium.nix
     ./rider.nix
     ./fcitx.nix
