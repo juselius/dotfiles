@@ -19,6 +19,7 @@ return {
         "vim",
         "yaml",
         "rust",
+        "ron",
         "fsharp",
         "nix"
       },
